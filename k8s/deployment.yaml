@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apache-deployment
+  labels:
+    app: apache-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apache-app
+  template:
+    metadata:
+      labels:
+        app: apache-app
+    spec:
+      containers:
+        - name: apache
+          image: catalinapenamora/astudillopena-apache:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 80 # Apache corre internamente en el puerto 80
+          readinessProbe:
+            httpGet:
+              path: /       # Validamos la raíz, donde Apache responde con el HTML
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /       # Validamos la raíz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20

@@ -1,0 +1,17 @@
+name: Desplegar Apache via Receta
+
+on:
+  workflow_dispatch: # Permite ejecutarlo manualmente desde la pestaña Actions
+
+jobs:
+  trigger-receta:
+    # RECUERDA: Cambia "usuario/repo" por la ubicación real de tu receta compartida
+    uses: catalinapenamora/SDLC003D-SharedWorkflows-CatalinaPena/.github/workflows/deploy-api.yaml@main
+    with:
+      image-name: "astudillopena-apache" # El nombre que tendrá en Docker Hub
+      image-tag: "latest"                 # Puedes cambiarlo según tu versión
+      k3s-server-public-ip: ${{ vars.K3S_SERVER_PUBLIC_IP }}
+    secrets:
+      DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+      DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+      EA2_SSH_PRIVATE_KEY: ${{ secrets.EA2_SSH_PRIVATE_KEY }}

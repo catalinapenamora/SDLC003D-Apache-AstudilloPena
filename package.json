@@ -1,0 +1,7 @@
+{
+  "name": "astudillopena-apache",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo 'No tests needed for Apache static site' && exit 0"
+  }
+}
